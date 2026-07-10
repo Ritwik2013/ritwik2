@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>School Option Selection Form</title>
+  <style>
+    body {
+      background-color: #f0f4ff;
+      font-family: Arial, sans-serif;
+    }
+    h3 {
+      text-align: center;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 150px 1fr 150px 1fr; /* 4-column grid */
+      gap: 15px 20px; /* row and column spacing */
+      width: 80%;
+      margin: auto;
+    }
+    label {
+      align-self: center;
+    }
+    .full-width {
+      grid-column: 1 / span 4; /* spans across all columns */
+    }
+    .checkbox-group, .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    textarea, select, input[type="text"], input[type="number"], input[type="file"] {
+      width: 100%;
+    }
+    .submit-row {
+      grid-column: 1 / span 4;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h3>Apollo International School Option Selection Form</h3>
+  <hr>
+  <form action="savedata.php" method="post">
+    <label>SR.no:</label><input type="number" name="srno">
+    <label>Name:</label><input type="text" name="uname">
+
+    <label>Age:</label><input type="number" name="uage">
+    <label>Gender:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="ugender" value="male"> Male</label>
+      <label><input type="radio" name="ugender" value="female"> Female</label>
+    </div>
+
+    <label>Class:</label><input type="number" name="class">
+    <label>Roll.no:</label><input type="number" name="rollno">
+
+    <label>Section:</label><input type="text" name="section" class="full-width">
+
+    <label class="full-width">Languages conversant in:</label>
+    <div class="checkbox-group full-width">
+      <label><input type="checkbox" name="lang" value="sanskrit"> Sanskrit</label>
+      <label><input type="checkbox" name="lang" value="gujarati"> Gujarati</label>
+      <label><input type="checkbox" name="lang" value="french"> French</label>
+      <label><input type="checkbox" name="lang" value="gk"> General Knowledge</label>
+    </div>
+
+    <label class="full-width">Select musical instruments:</label>
+    <select name="instruments" multiple class="full-width">
+      <option value="g">Guitar</option>
+      <option value="p">Piano</option>
+      <option value="t">Tabla</option>
+      <option value="h">Harmonium</option>
+      <option value="v">Violin</option>
+    </select>
+
+    <label class="full-width">First Sport:</label>
+    <select name="sport1" multiple class="full-width">
+      <option value="cricket">Cricket</option>
+      <option value="basketball">Basketball</option>
+      <option value="football">Football</option>
+      <option value="volleyball">Volleyball</option>
+    </select>
+
+    <label class="full-width">Second Sport:</label>
+    <select name="sport2" multiple class="full-width">
+      <option value="badminton">Badminton</option>
+      <option value="skating">Skating</option>
+      <option value="karate">Karate</option>
+      <option value="athletics">Athletics</option>
+    </select>
+
+    <label class="full-width">School policies (brief):</label>
+    <textarea name="contri" rows="5" cols="50" class="full-width"></textarea>
+
+    <label class="full-width">Upload photograph:</label>
+    <input type="file" name="photo" class="full-width">
+
+    <div class="submit-row">
+      <input type="submit" value="Submit Application">
+    </div>
+  </form>
+  <hr>
+  <h6 style="text-align:center;">MADE BY RITWIK KUMAR YADAV FOR TEAM AIS</h6>
+</body>
+</html>
